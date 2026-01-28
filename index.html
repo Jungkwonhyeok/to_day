@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Day | 할 일 캘린더</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">To-Day</h1>
+    <div class="header-actions">
+      <button type="button" id="btnPrevMonth" class="icon-btn" aria-label="이전 달">‹</button>
+      <span id="currentMonthLabel" class="month-label"></span>
+      <button type="button" id="btnNextMonth" class="icon-btn" aria-label="다음 달">›</button>
+      <button type="button" id="btnAdminToggle" class="btn-admin" title="관리자 모드">🔐</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="calendar-section">
+      <div class="weekdays">
+        <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+      </div>
+      <div id="calendarGrid" class="calendar-grid"></div>
+    </section>
+
+    <aside class="sidebar">
+      <h2 id="selectedDateTitle">날짜를 선택하세요</h2>
+      <ul id="eventList" class="event-list"></ul>
+      <div id="adminActions" class="admin-actions" hidden>
+        <button type="button" id="btnAddEvent" class="btn-primary">+ 일정 추가</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 관리자 비밀번호 모달 -->
+  <div id="adminModal" class="modal" role="dialog" aria-labelledby="adminModalTitle" hidden>
+    <div class="modal-content modal-sm">
+      <h2 id="adminModalTitle" class="modal-title">관리자 로그인</h2>
+      <p class="modal-desc">비밀번호를 입력하세요.</p>
+      <form id="adminForm">
+        <input type="password" id="adminPassword" class="input" placeholder="비밀번호" autocomplete="current-password" required>
+        <div class="modal-actions">
+          <button type="button" id="btnCloseAdmin" class="btn-secondary">취소</button>
+          <button type="submit" class="btn-primary">확인</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 일정 추가/수정 모달 -->
+  <div id="eventModal" class="modal" role="dialog" aria-labelledby="eventModalTitle" hidden>
+    <div class="modal-content">
+      <h2 id="eventModalTitle" class="modal-title">일정 추가</h2>
+      <form id="eventForm">
+        <input type="hidden" id="eventId">
+        <input type="hidden" id="eventDate">
+        <label class="label">제목</label>
+        <input type="text" id="eventTitle" class="input" placeholder="할 일을 입력하세요" required>
+        <label class="label">공개 설정</label>
+        <select id="eventType" class="input">
+          <option value="public">공적 (모두 볼 수 있음)</option>
+          <option value="private">사적 (관리자만)</option>
+        </select>
+        <div class="modal-actions">
+          <button type="button" id="btnCancelEvent" class="btn-secondary">취소</button>
+          <button type="submit" class="btn-primary">저장</button>
+          <button type="button" id="btnDeleteEvent" class="btn-danger" hidden>삭제</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="overlay" class="overlay" hidden aria-hidden="true"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
